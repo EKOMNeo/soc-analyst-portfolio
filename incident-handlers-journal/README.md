@@ -1,7 +1,7 @@
 # 📓 Incident Handler's Journal
 
 ## Entry #1 — Healthcare Ransomware & Phishing Incident
-* **Date:** July 23, 2024
+* **Date:** Nov 23, 2026
 * **Description:** Documenting a cybersecurity incident
 * **Tool(s) Used:** Manual Incident Documentation / 5 W's Triage Framework
 
