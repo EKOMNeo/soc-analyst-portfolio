@@ -27,3 +27,29 @@ def update_file(import_file, remove_list):
 
     with open(import_file, "w") as file:
         file.write(ip_addresses)
+
+
+
+```
+
+* **Security Impact:** Eliminates manual editing errors and ensures unauthorized hosts lose network access immediately when decommissioned.
+
+---
+
+## 3. 🗄️ SQL Security Log Hunting & Access Control Auditing
+* **Objective:** Query authentication and employee workstation records to investigate suspicious after-hours login attempts and enforce access control reviews.
+* **Sample Investigation Queries:**
+
+```sql
+-- Identify failed login attempts outside standard business hours
+SELECT event_id, username, device_id, login_time, login_date
+FROM log_in_attempts
+WHERE success = FALSE
+  AND login_time > '18:00:00';
+
+-- Audit active user accounts with access to sensitive departmental machines
+SELECT employee_id, username, department, device_id
+FROM employees
+INNER JOIN machines ON employees.device_id = machines.device_id
+WHERE department IN ('Finance', 'IT');
+```
